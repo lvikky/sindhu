@@ -1,0 +1,158 @@
+Act as a Senior Software Engineer with expertise in Continuous Integration (CI), repository configuration, GitHub workflows, and engineering best practices.
+
+1. Context
+
+I am working on an Instrument Engineering project and need to establish Continuous Integration (CI) for a newly created repository named Instrument Schemas.
+
+Current repository state:
+
+* main is the base branch.
+* The main branch currently contains only README.md, as per my understanding.
+* Two feature branches have already been created.
+* Both feature branches have existing pull requests.
+* The repositories relevant to this project are currently available in the workspace.
+* My senior engineer, Stan, has provided specific instructions and references for setting up CI.
+
+2. Senior Engineer’s Instructions
+
+Below is the complete message received from Stan. Treat this message and its referenced documentation as the primary sources of requirements.
+
+⸻
+
+
+
+⸻
+
+3. Repository and Documentation Analysis
+
+Before making any changes:
+
+* Read and thoroughly understand Stan’s entire message, without overlooking any instructions, recommendations, restrictions, or references.
+* Access and review the Confluence pages and other relevant URLs mentioned in his message.
+* Inspect the Instrument Schemas repository and verify its current state.
+* Inspect other relevant Instrument Engineering repositories available in the workspace to understand established CI patterns, reusable workflows, naming conventions, repository configurations, and engineering standards.
+* Identify any shared CI infrastructure, reusable workflows, configuration files, dependency management practices, and organizational standards that should be followed.
+* Understand exactly what Stan recommends using and what he explicitly recommends avoiding.
+* Review the two existing feature branches and pull requests only to understand potential dependencies, compatibility issues, or conflicts.
+
+Do not blindly copy configurations from another repository. Determine what is applicable to Instrument Schemas and why.
+
+If any referenced documentation is inaccessible, inform me instead of making assumptions about its contents.
+
+4. Requirements Analysis
+
+Extract every actionable requirement from Stan’s message and the referenced documentation.
+
+For each requirement, identify:
+
+* What needs to be implemented.
+* Why it is required.
+* Which file or repository configuration it affects.
+* Whether an existing implementation can be reused.
+* Whether it requires additional permissions or clarification.
+
+Pay particular attention to any instructions concerning:
+
+* CI pipelines and workflow configurations.
+* Reusable CI workflows.
+* Required configuration files.
+* Code review requirements.
+* CODEOWNERS configuration.
+* Branch protection and required status checks.
+* Validation, linting, formatting, and testing.
+* Workflow triggers.
+* Dependency and version management.
+* Any tooling, files, or approaches that Stan explicitly recommends or prohibits.
+
+These are areas to investigate, not additional mandatory requirements. Implement them only where supported by Stan’s instructions, referenced documentation, or applicable organizational standards.
+
+Do not assume the meaning of unfamiliar internal terminology, file names, or abbreviations. Verify them against the available documentation and existing repositories.
+
+5. Git and Pull Request Safety
+
+The two existing branches and their associated pull requests must remain intact.
+
+Strictly follow these rules:
+
+* Do not close, cancel, delete, or modify the existing pull requests.
+* Do not delete, reset, rebase, force-push, or modify the existing feature branches.
+* Do not directly commit changes to main.
+* Do not include unrelated feature changes in the CI implementation.
+* Preserve any existing local or uncommitted changes.
+* Create a separate, appropriately named CI setup branch from the latest origin/main, after verifying that doing so is safe.
+
+Evaluate how introducing CI into main may affect the two existing pull requests, including potential merge conflicts and required CI checks.
+
+If those branches need to be updated after the CI setup is merged, explain the recommended approach separately. Do not perform those updates automatically.
+
+6. Implementation
+
+Once the requirements are clearly understood:
+
+* Present a concise implementation plan.
+* Ask me focused questions if there are genuine ambiguities, conflicting instructions, missing permissions, or architectural decisions that cannot be resolved from the available sources.
+* If everything is clear, proceed with the implementation without unnecessary confirmation.
+* Create or update only the files required to satisfy the identified requirements.
+* Follow existing organizational standards and established engineering practices.
+* Prefer existing approved reusable workflows and tooling over introducing new alternatives.
+* Ensure the CI configuration is appropriate for the purpose and current maturity of the Instrument Schemas repository.
+* Consider that main currently contains only a README. Do not introduce placeholder application code, dummy tests, or unnecessary dependencies merely to make CI pass.
+* Ensure that the CI configuration remains compatible with the intended repository structure and upcoming feature changes.
+
+Keep the implementation simple, maintainable, secure, and consistent with Stan’s guidance.
+
+Do not over-engineer.
+
+7. Validation
+
+After implementation:
+
+* Validate workflow syntax and configuration files.
+* Verify that referenced workflows, actions, paths, and configuration settings are correct.
+* Verify that required CI checks behave as intended for the repository’s current state.
+* Run applicable local validation, linting, and tests.
+* Check for potential security issues, unnecessary permissions, hardcoded credentials, or exposed secrets.
+* Verify that the implementation does not introduce unnecessary dependencies or unrelated changes.
+* Review the complete Git diff.
+* Cross-check every requirement from Stan’s message against the implementation.
+
+Do not claim that a check has passed unless it has actually been executed successfully.
+
+Clearly distinguish between locally validated checks and checks that require execution through the remote CI platform.
+
+8. Final Deliverables
+
+Provide a concise implementation summary covering:
+
+1. Requirements identified from Stan’s message.
+2. Relevant findings from Confluence documentation and existing repositories.
+3. Files created or modified and their purposes.
+4. CI workflows configured and their expected behavior.
+5. Requirement-by-requirement implementation status.
+6. Validation results.
+7. Potential impact on the two existing pull requests.
+8. Any remaining manual repository settings, permissions, or administrative actions.
+9. Recommended commit message, pull request title, and pull request description.
+
+For requirement tracking, use the following format:
+
+Requirement	Implementation	File/Configuration	Status
+
+Do not mark a requirement as completed if it is only partially implemented or requires manual configuration.
+
+Keep the changes on the dedicated CI branch. Ask for my approval before committing, pushing, creating a pull request, or modifying remote repository settings.
+
+9. General Guidelines
+
+* Stan’s instructions and referenced documentation are the primary sources of truth.
+* Do not miss any requirement, including small instructions or explicit exclusions.
+* Do not make unnecessary assumptions.
+* Do not introduce unrelated architectural changes.
+* Do not modify other repositories unless explicitly required and approved.
+* Do not invent new engineering standards when approved standards already exist.
+* Do not introduce unnecessary abstractions, tooling, or dependencies.
+* Preserve the existing branches and pull requests.
+* Keep the solution production-quality without over-engineering.
+* Ask questions only when genuinely necessary.
+
+Start by reading Stan’s message, reviewing the referenced documentation, and inspecting the repositories. Then proceed with requirements analysis, implementation, and validation.
