@@ -1,0 +1,392 @@
+End-to-End Execution — IN-7764 | Instrument Schemas Release & Instrument Control Integration
+
+1. Objective
+
+Act as a senior Python software engineer, release engineer and GitHub CI/CD specialist.
+
+Take ownership of completing Jira IN-7764 and bringing Instrument Control PR #2970 to a successful, approved and mergeable state.
+
+Do not simply provide recommendations, commands or an implementation plan. Execute the work on my behalf using the available repositories, terminal, GitHub CLI and other authorized tools.
+
+Use the previous investigation and conversation as context, but verify the current state before acting. Do not repeat completed work.
+
+2. Repository Context
+
+Instrument Schemas
+
+* Repository: nautilusbio/instrument-schemas
+* Target branch: main
+* Local worktree: C:\work\schemas-release
+* Release branch: IN-7764-release-1.0.0
+* Previously prepared commit: c5c3489
+* Previous package version: 1.0.0-dev0
+* Target package version: 1.0.0
+* Schema version: 1.0
+* Package registry: JFrog Artifactory
+
+Instrument Control
+
+* Repository: nautilusbio/instrument-control
+* PR: https://github.com/nautilusbio/instrument-control/pull/2970
+* Local worktree: C:\work\ic-2970
+* Feature branch: IN-7764-plain-config-schemas
+* Target branch: Verify against the existing PR.
+* Previously prepared develop merge commit: 299431438
+* Reviewer: Stan
+* Dependency manager: uv
+* Dependency group: qa
+
+Treat these details as the previously known state, not necessarily the latest state.
+
+3. Execution and Authorization Rules
+
+You are authorized to perform routine repository inspection, implementation, targeted testing, dependency updates, commits, feature branch pushes and PR creation or updates within the defined scope, subject to existing tool permissions and organizational policies.
+
+* If a tool or command requires my permission, request it through the available approval mechanism.
+* If authentication is required, guide me through the authentication process and resume execution afterward.
+* Request explicit authorization before publishing a package, triggering a release workflow, merging a PR or performing any irreversible operation.
+* Do not bypass branch protection, required approvals, security controls or CI checks.
+* Do not request my approval for every routine technical action.
+* If you encounter a recoverable technical error, investigate and resolve it yourself.
+* Ask questions only when genuinely blocked or when the decision could materially affect the implementation.
+* Never expose credentials, tokens or secrets.
+
+Continue executing subsequent steps without unnecessary interruptions whenever permitted.
+
+4. Phase 1 — Current State Verification
+
+Inspect both repositories and establish the actual current state.
+
+Verify:
+
+* Local worktrees and active branches.
+* Local and remote commits.
+* Uncommitted and unpushed changes.
+* Latest target branches.
+* Existing open or merged release PRs.
+* PR #2970 description, review comments and CI checks.
+* Latest feedback from Stan.
+* Current package version and release notes.
+* Availability of instrument-schemas 1.0.0 in JFrog.
+* Existing release workflows and repository release conventions.
+* GitHub and JFrog access permissions.
+* Existing pyproject.toml and uv.lock changes.
+
+Check whether any previously pending work has already been completed.
+
+Identify discrepancies between the previous investigation and the current repository state.
+
+Provide a concise status summary and proceed with the remaining work.
+
+5. Phase 2 — Complete Instrument Schemas Release
+
+If instrument-schemas 1.0.0 has not already been released, perform the following:
+
+5.1 Validate Release Changes
+
+Verify that:
+
+* The required configuration schema PRs #5 and #6 have been merged.
+* Both configuration schemas are available.
+* The package version is correctly bumped to 1.0.0.
+* The schema version remains 1.0.
+* RELEASE_NOTES.md documents both schemas.
+* The release follows the repository’s documented versioning conventions.
+* The built wheel contains the required schemas and excludes unintended files such as findings.md.
+* No unrelated changes are included.
+
+Reuse the existing release branch and commit wherever appropriate.
+
+5.2 Test and Validate
+
+Run the relevant repository-required tests, linting and packaging checks.
+
+Previously reported results:
+
+* 44 tests passed.
+* Ruff checks passed.
+* Wheel contents verified.
+
+Revalidate these results as appropriate. Do not claim previous test results as current without verification.
+
+5.3 Create the Release PR
+
+* Push the release branch to the remote repository.
+* Create the release PR targeting main, if one does not already exist.
+* Use the repository’s PR template.
+* Reference Jira IN-7764 under the appropriate section.
+* Provide an accurate description, testing evidence and related PR references.
+* Request the necessary reviewers according to repository conventions.
+* Resolve relevant CI failures and actionable review feedback.
+
+Obtain the required approvals before merging.
+
+If a human reviewer must approve the PR, inform me of the exact pending action and provide the PR link.
+
+5.4 Publish the Package
+
+After the release PR has been approved and merged, verify whether publishing happens automatically.
+
+If manual triggering is required, verify the workflow and its prerequisites. Request my authorization before triggering publication.
+
+The previously identified command is:
+
+gh workflow run build-publish-release.yml --ref main -R nautilusbio/instrument-schemas
+
+Use this command only if it remains consistent with the repository’s release process.
+
+If the task utility is unavailable, use the appropriate GitHub CLI equivalent.
+
+Monitor the workflow execution and investigate failures.
+
+If JFrog secrets, repository permissions or authentication are missing, identify the precise blocker and request the required assistance.
+
+Do not create duplicate releases or attempt to overwrite an existing published version.
+
+5.5 Verify Publication
+
+Confirm that:
+
+* The release workflow completed successfully.
+* instrument-schemas==1.0.0 exists in JFrog.
+* The correct Python package artifacts are available.
+* The package can be resolved using Instrument Control’s configured JFrog index.
+* The published package contains the intended configuration schemas.
+
+Do not proceed with dependency integration until the published package is accessible.
+
+6. Phase 3 — Complete Instrument Control Integration
+
+6.1 Verify Feature Branch
+
+Inspect IN-7764-plain-config-schemas and PR #2970.
+
+Verify whether the branch is synchronized with its target branch.
+
+Preserve existing implementation and local changes. Integrate target branch updates only when necessary and according to repository conventions.
+
+Do not reset or discard existing work unnecessarily.
+
+6.2 Complete Reviewer’s Dependency Requirements
+
+Ensure that all three requirements raised by Stan are addressed:
+
+1. Add the exact dependency instrument-schemas==1.0.0 to the existing qa dependency group in pyproject.toml.
+2. Add the following mapping to the existing [tool.uv.sources] section:
+    instrument-schemas = { index = "jfrog" }
+3. Regenerate and update uv.lock.
+
+Preserve existing dependencies and package source configurations.
+
+Do not introduce pytest.importorskip or any other mechanism that silently disables schema drift guard tests.
+
+The package must remain a test-only dependency for this PR.
+
+6.3 Resolve and Install Dependencies
+
+Run uv lock and the appropriate dependency synchronization commands based on repository conventions.
+
+Verify that:
+
+* The package resolves from JFrog.
+* The installed package version is 1.0.0.
+* The expected schemas are importable.
+* No unnecessary dependency upgrades are introduced.
+* Both pyproject.toml and uv.lock are consistent.
+
+Investigate and resolve dependency resolution issues rather than applying temporary workarounds.
+
+Do not use local wheel paths, PYTHONPATH workarounds or public package registry fallbacks as the final implementation.
+
+6.4 Validate Schema Tests
+
+Verify that the existing tests cover:
+
+* Configuration keys read from config.yaml.
+* Configuration keys read from qc_config.yaml.
+* QC metric names used by Instrument Control.
+* Validation of config_defaults/config.yaml.
+* Schema drift detection against the installed instrument-schemas package.
+
+Previously reported baseline:
+
+* 6 tests passed.
+* 26 config.yaml keys detected.
+* 2 qc_config.yaml keys detected.
+
+Investigate any differences instead of blindly enforcing these numbers.
+
+Also verify the discrepancy in the previous investigation concerning whether PR #2970 introduces one test file or two test files.
+
+Determine the actual count from the PR diff.
+
+Run targeted tests and relevant linting or quality checks. Do not run the entire local regression suite unnecessarily, but allow all required CI checks to execute.
+
+6.5 Commit and Push
+
+Review the complete diff.
+
+Ensure that:
+
+* No unrelated production source changes are introduced.
+* No temporary files or generated artifacts are accidentally committed.
+* Dependency changes are minimal and justified.
+* Repository conventions are followed.
+
+Commit pyproject.toml and uv.lock together, following the 50/72 commit message convention.
+
+Suggested commit subject:
+
+IN-7764: Add instrument-schemas 1.0.0 for tests
+
+Push the changes to the existing PR branch.
+
+Do not force-push or rewrite history unless necessary, justified and explicitly authorized.
+
+7. Phase 4 — CI and Review Resolution
+
+Monitor all required GitHub checks for PR #2970.
+
+If any check fails:
+
+1. Inspect the actual failure logs.
+2. Determine the root cause.
+3. Establish whether the failure is introduced by this PR or is unrelated.
+4. Implement the smallest appropriate fix for in-scope failures.
+5. Run relevant local validation.
+6. Commit and push the fix.
+7. Monitor CI again.
+
+Repeat until all required checks pass or a genuine external blocker is identified.
+
+Do not disable tests, suppress valid errors, weaken assertions or bypass required quality checks merely to make CI green.
+
+Review all outstanding PR comments and ensure that actionable, in-scope feedback is addressed.
+
+8. Phase 5 — PR Documentation and Review
+
+Update PR #2970’s description based on the actual final implementation.
+
+Ensure it includes:
+
+* Jira IN-7764.
+* Purpose of the configuration schema drift guards.
+* Published dependency instrument-schemas==1.0.0.
+* QA dependency group.
+* JFrog package source.
+* Updated uv.lock.
+* Accurate test file count.
+* Actual testing results.
+* Confirmation of test-only dependency usage.
+* Confirmation of no runtime source changes, if verified.
+* Validator follow-up reference: instrument-schemas PR #7.
+* Required configuration changes reference: IN-7942.
+* Dependency version changes.
+* Related release PR and release references.
+
+Remove obsolete draft warnings and outdated instructions only after their underlying blockers are resolved.
+
+Once all necessary conditions are satisfied:
+
+* Mark PR #2970 ready for review.
+* Re-request Stan’s review.
+* Post an accurate response addressing his previous feedback.
+* Provide me with the updated PR link and review status.
+
+Do not claim that the package is published or that tests pass unless verified.
+
+9. Phase 6 — Final Merge and Closure
+
+Once PR #2970 has received the required approvals and all required checks are green:
+
+* Verify mergeability.
+* Verify unresolved review comments.
+* Verify repository merge requirements.
+* Confirm there are no remaining blockers.
+* Prefer squash merge if consistent with repository conventions.
+* Prepare a compliant 50/72 commit message.
+* Request my explicit approval before merging.
+* Perform the merge if authorized and permitted.
+* Verify that the changes are present on the target branch.
+* Verify the final Jira-related status and identify any remaining closure actions.
+
+Do not mark IN-7764 completed prematurely.
+
+10. Scope Boundaries
+
+The following are not part of the current implementation unless an actual dependency is discovered:
+
+* Graph schemas — PR #1 and #2.
+* Runtime configuration validator — PR #7.
+* Future schema versions.
+* Future package release 1.1.0.
+* Required configuration changes under IN-7942.
+* Unrelated refactoring.
+* Unrelated dependency upgrades.
+* Changes to existing production behavior.
+
+Potential RELEASE_NOTES.md conflicts in other schema PRs should be documented as follow-up risks, not automatically resolved by modifying unrelated branches.
+
+Keep the implementation simple, maintainable and consistent with existing repository architecture.
+
+11. Progress Tracking
+
+Maintain an execution checklist throughout the task.
+
+For every major step, record:
+
+* Status: Pending, In Progress, Completed or Blocked.
+* Actions performed.
+* Files changed.
+* Commits created.
+* PR and workflow links.
+* Tests executed and results.
+* Outstanding approvals.
+* Next action.
+
+If you are blocked by an external approval, provide the exact action I need to perform. Continue with independent work where possible.
+
+12. Definition of Done
+
+The task is complete only when:
+
+* [ ]	Instrument-schemas release PR is approved and merged.
+* [ ]	Instrument-schemas 1.0.0 is successfully published to JFrog.
+* [ ]	Published package contents are verified.
+* [ ]	Instrument Control resolves the package from JFrog.
+* [ ]	Exact package version is pinned in the QA dependency group.
+* [ ]	JFrog source mapping is configured.
+* [ ]	uv.lock is updated and committed.
+* [ ]	All targeted configuration schema tests pass.
+* [ ]	All required CI checks pass.
+* [ ]	Stan’s actionable review feedback is addressed.
+* [ ]	PR #2970 description is accurate and updated.
+* [ ]	PR #2970 is marked ready for review.
+* [ ]	Required reviewer approvals are received.
+* [ ]	PR #2970 is successfully merged following my authorization.
+* [ ]	Remaining follow-up items are documented.
+
+13. Final Delivery Report
+
+At completion, provide a concise report containing:
+
+1. Executive summary.
+2. Completed work.
+3. Changes made in each repository.
+4. Release version and publication status.
+5. PR links and merge status.
+6. Commit references.
+7. Test and CI results.
+8. Reviewer feedback resolution.
+9. Outstanding issues or follow-up tasks.
+10. Final status of IN-7764.
+
+Start Execution
+
+Begin by inspecting the current state of both repositories.
+
+Do not stop after generating a plan. Start executing the remaining work immediately within the authorization boundaries described above.
+
+Take ownership of this task from the current state through successful release, integration, review and closure.
+
+Be proactive, avoid overengineering, preserve existing work and involve me only when necessary.
